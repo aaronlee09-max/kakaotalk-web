@@ -9,6 +9,6 @@ export default {
         headers: { "Cache-Control": "no-store" }
       });
     }
-    return new Response("Not found", { status: 404 });
+    return env.ASSETS.fetch(request);
   }
 };
