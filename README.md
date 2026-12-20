@@ -1,29 +1,27 @@
-# KakaoTalk Remote Desktop Portal
+# Talk — browser messenger prototype
 
-A private browser portal for accessing the **official KakaoTalk Windows desktop app** running on a dedicated cloud Windows PC/VM.
+A responsive, KakaoTalk-inspired independent web messenger prototype for iPad Safari and desktop browsers.
 
-## Target
+## Try it
+- GitHub source: https://github.com/aaronlee09-max/kakaotalk-web
+- App entry: [index.html](./index.html)
+- Intended hostname: `https://kakao.webtronics.run.place`
 
-- Browser: iPad Safari
-- Portal hostname: `kakao.webtronics.run.place`
-- Remote desktop gateway: Apache Guacamole (HTML5 / RDP)
-- Windows host: Windows Pro, Enterprise, or Windows Server
-- DNS provider: DNS Exit
-- Edge security: Cloudflare Tunnel + Cloudflare Access
-- Source: this GitHub repository
+## Current features
+- Responsive friends list and chat screen
+- Search and add local demo contacts
+- Send messages in a conversation
+- Local browser persistence using localStorage
+- Mobile navigation and iPad-friendly layout
 
-## Remote desktop deployment files
+## Important limitations
+This is an independent prototype, **not the official KakaoTalk service**. It does not connect to Kakao accounts, Kakao servers, or real contacts. Messages currently stay in the current browser's local storage; there is no cross-device or multi-user delivery yet.
 
-See [remote-desktop/README.md](remote-desktop/README.md) for the Docker Compose stack, database initialization, Windows RDP hardening, Cloudflare Access, and deployment steps.
+## Next production steps
+1. Add authentication and user profiles.
+2. Add a realtime backend (for example, Supabase Auth + Postgres + Realtime) with row-level security.
+3. Add private object storage for image/file attachments.
+4. Add push notifications and abuse reporting/blocking.
+5. Deploy the static frontend and configure DNS for the chosen host.
 
-## Security requirements
-
-- Keep the Windows RDP service private; never expose TCP 3389 publicly.
-- Do not expose guacd (TCP 4822) publicly.
-- Put the browser gateway behind Cloudflare Access with MFA.
-- Keep database passwords, tunnel tokens, Windows credentials, and private keys out of Git.
-- The portal must never collect KakaoTalk passwords or verification codes.
-
-## Actual deployment status
-
-The deployment scaffold has been committed, but no Windows VM, Linux gateway VM, Cloudflare Tunnel, Access policy, DNS record, or KakaoTalk installation has been provisioned yet. These require a selected cloud host and authorized account access.
+Do not put API secrets, service-role keys, passwords, or verification codes in this repository. The repository is currently public, so keep it free of secrets.
