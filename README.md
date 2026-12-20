@@ -1,38 +1,29 @@
-# KakaoTalk Web Portal
+# KakaoTalk Remote Desktop Portal
 
-A responsive private portal for accessing a real KakaoTalk session running on a dedicated CloudHandset physical Android phone.
+A private browser portal for accessing the **official KakaoTalk Windows desktop app** running on a dedicated cloud Windows PC/VM.
 
-## Current status
+## Target
 
-- Responsive landing page: implemented.
-- Worker session-status endpoint: placeholder only.
-- CloudHandset embedded session: **not yet integrated**.
-- DNS: not configured.
-- Deployment: not performed.
-
-## Architecture
-
-- Browser: `public/index.html`
-- Cloudflare Worker: `worker/session.js`
-- Target hostname: `kakao.webtronics.run.place`
+- Browser: iPad Safari
+- Portal hostname: `kakao.webtronics.run.place`
+- Remote desktop gateway: Apache Guacamole (HTML5 / RDP)
+- Windows host: Windows Pro, Enterprise, or Windows Server
 - DNS provider: DNS Exit
-- Android provider: CloudHandset
-- Source: GitHub
+- Edge security: Cloudflare Tunnel + Cloudflare Access
+- Source: this GitHub repository
 
-CloudHandset publicly documents a browser console and an enterprise offering for API ordering and embedded device sessions. The enterprise page describes REST API, embedded sessions, and MCP, but the exact API specification, authentication contract, SDK, and customer credentials must be obtained from CloudHandset before implementing a production adapter.
+## Remote desktop deployment files
 
-## Required next steps
+See [remote-desktop/README.md](remote-desktop/README.md) for the Docker Compose stack, database initialization, Windows RDP hardening, Cloudflare Access, and deployment steps.
 
-1. Contact CloudHandset for enterprise API/embedded-session documentation and credentials.
-2. Obtain an active phone lease and verify KakaoTalk installation and login directly on the device.
-3. Implement a server-side adapter using the official API contract. Keep API secrets in Cloudflare Worker secrets; never put them in browser JavaScript.
-4. Add Cloudflare Access or another strong authentication layer before exposing the portal.
-5. Deploy the Worker and static assets.
-6. Add the DNS Exit record for `kakao.webtronics.run.place` using the exact hostname/target supplied by the deployed hosting setup.
+## Security requirements
 
-## Security
+- Keep the Windows RDP service private; never expose TCP 3389 publicly.
+- Do not expose guacd (TCP 4822) publicly.
+- Put the browser gateway behind Cloudflare Access with MFA.
+- Keep database passwords, tunnel tokens, Windows credentials, and private keys out of Git.
+- The portal must never collect KakaoTalk passwords or verification codes.
 
-- Do not collect KakaoTalk passwords or SMS verification codes in this portal.
-- Do not expose CloudHandset API tokens to the browser.
-- Use short-lived session URLs/tokens if supported by the official API.
-- Keep the portal private and enable access logging and revocation.
+## Actual deployment status
+
+The deployment scaffold has been committed, but no Windows VM, Linux gateway VM, Cloudflare Tunnel, Access policy, DNS record, or KakaoTalk installation has been provisioned yet. These require a selected cloud host and authorized account access.
